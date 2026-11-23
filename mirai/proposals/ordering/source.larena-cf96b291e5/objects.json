@@ -1,0 +1,50 @@
+[
+  {
+    "id": "object.ordering.larena.cf96b291e5.owned-repositories",
+    "kind": "documented_routing_boundary",
+    "title": "Репозитории и пакеты в ведении навыка Larena",
+    "predicate": "documents_scope",
+    "value": "Навык Larena ведёт работу в репозиториях larena, larena-workspace, larena-specs и пакетах larena/*.",
+    "lifecycle": "reviewed",
+    "confidence": 0.98,
+    "evidence_status": "cited_by_mirai_admission",
+    "source_refs": [
+      "repo://ai-skill-larena@cf96b291e50284d1b017fd31c960751f39141bd8/skills/larena/SKILL.md#chars=61-149"
+    ],
+    "source_spans": [
+      {
+        "unit_id": "unit.a34d86e681fa4f6b.1",
+        "source_ref": "repo://ai-skill-larena@cf96b291e50284d1b017fd31c960751f39141bd8/skills/larena/SKILL.md",
+        "content_digest": "sha256:81fa4f6b42642fc2d161f5ba02929b6fe9c968f19b79c967afd41db841c7abab",
+        "start": 61,
+        "end": 149,
+        "quote": "Владелец работы в репозиториях larena, larena-workspace, larena-specs и пакетах larena/*"
+      }
+    ],
+    "assertion_id": "assertion.fe68b381a73b3f84c0a7a57c5280b9d0db358c6762777213e5a1510edac0e37e"
+  },
+  {
+    "id": "object.ordering.larena.cf96b291e5.general-laravel",
+    "kind": "documented_routing_boundary",
+    "title": "Общая разработка на Laravel вне правил Larena",
+    "predicate": "documents_scope",
+    "value": "Общая разработка на Laravel вне правил Larena относится к навыку dev.",
+    "lifecycle": "reviewed",
+    "confidence": 0.98,
+    "evidence_status": "cited_by_mirai_admission",
+    "source_refs": [
+      "repo://ai-skill-larena@cf96b291e50284d1b017fd31c960751f39141bd8/skills/larena/SKILL.md#chars=291-342"
+    ],
+    "source_spans": [
+      {
+        "unit_id": "unit.a34d86e681fa4f6b.1",
+        "source_ref": "repo://ai-skill-larena@cf96b291e50284d1b017fd31c960751f39141bd8/skills/larena/SKILL.md",
+        "content_digest": "sha256:81fa4f6b42642fc2d161f5ba02929b6fe9c968f19b79c967afd41db841c7abab",
+        "start": 291,
+        "end": 342,
+        "quote": "Общая Laravel-разработка вне правил Larena — `dev`."
+      }
+    ],
+    "assertion_id": "assertion.23ee64fbc5718d83c7d6fa6f15bc77be70bb0d32ff1a43a9b6a58625d4e175a2"
+  }
+]
