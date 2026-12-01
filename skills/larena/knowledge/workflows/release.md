@@ -17,18 +17,18 @@
 
 ## Порядок выполнения
 1. Validate and commit the owning package repository in Workspace.
-2. Push the accepted package revision without rewriting history.
+2. Передай принятую ревизию через PR в main.
 3. Update the Root exact revision, Composer lock and release manifest.
 4. Run the full Root acceptance matrix and preserve evidence.
 5. Update Specs only when the product contract changed.
-6. Tag/release only after explicit release scope and readiness gate.
+6. После слияния передай ревизию «Поезду Larena» для выпуска. Линия не запускает publish.sh. Готовность подтверждает сценарий соответствующей редакции на стенде.
 
 ## Что отдать в результате
 - Package branch + exact commit hash and optional approved tag.
 - Root branch, lock/manifest commit and acceptance evidence.
 - Specs revision when the contract changed.
 - `Migration Notes` / `Upgrade Notes` при необходимости.
-- Обновленные Docara-логи (если релиз касается Docara).
+- Результат сценария В1 по ТЗ Docara, если выпуск затрагивает базу знаний.
 
 ## Проверки
 - Релизный чеклист пройден (`checklists/release-checklist.md`).

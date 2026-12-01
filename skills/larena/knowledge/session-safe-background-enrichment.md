@@ -4,7 +4,7 @@ Use this pack when work touches link preview, URL unfurling, attachment preview,
 
 ## Canonical Source
 
-In `simai/larena`:
+Historical design references in Root at revision `b29ae9c5`:
 
 - `docs/developer/rfc/0002-session-safe-background-enrichment.md`
 - `docs/developer/standards/module-yaml-schema.md`

@@ -117,7 +117,7 @@ EntityConfig правила:
 - Для сложных эксплуатационных изменений добавляй runbook/ADR.
 
 Для Docara задач:
-- Синхронизируй `docs/DOCARA_ISSUE_LOG.md` и `docs/DOCARA_DEVELOPMENT_LOG.md`.
+- Для вехи В1 фиксируй результат в сценарии соответствующего этапа [Docara на Larena](docara-proof.md).
 
 ## 9) Усиленное тестирование ("больше тестов")
 

@@ -1,74 +1,71 @@
 # Canonical Larena Package Portfolio
 
-> Источник: larena-specs `specs/registry.json`, larena `composer.json` / `composer.distribution.json` / `composer.lock`, larena-workspace `packages/` · Проверено: 2026-10-23 · Версия: larena-specs a19a9f10a, larena bce7b637, larena-workspace 0e1932e
+> Источник: larena-specs `specs/registry.json`, larena `composer.json`, `composer.distribution.json` и `composer.lock`, larena-workspace `packages/*/composer.json` · Проверено: 2026-12-01 · Версия: larena-specs 0085ed9dc, larena 78b525e7, larena-workspace a150bc5
 
-This reference supersedes historical package lists embedded in older Larena
-knowledge. Verify it against the current project before making a readiness or
-release claim: the portfolio changes every few weeks.
+## Состав на 01.12.2026
 
-## Как перепроверить (одна команда на источник)
+| Источник | Что посчитано | Результат |
+| --- | --- | --- |
+| Specs | Уникальные записи в реестре пакетов | 44 (31 `pilot`, 13 `draft`), включая прежние записи `content`, `docara`, `update-registration` |
+| Root | Прямые зависимости `larena/*` в `composer.json` | 27 (8 в `require`, 19 в `require-dev`). Все 27 есть в зафиксированном `composer.lock` |
+| Distribution | Прямые зависимости `larena/*` в `composer.distribution.json` | 25. По сравнению с Root отсутствуют `backup-remote` и `cockpit` |
+| Workspace | Каталоги пакетов со своим `composer.json` | 43. Есть `env`, отсутствующий в Specs. Для записей Specs `security` и `update-registration` каталоги отсутствуют |
 
-```bash
-# портфель: число и статусы пакетов в Specs
-python3 -c "import json;p=json.load(open('specs/registry.json'))['packages'];print(len(p));print(sorted(x['slug'] for x in p))"   # в larena-specs
-# сборка: пакеты larena/* в Root (require + require-dev)
-python3 -c "import json;d=json.load(open('composer.json'));print(sorted(k for k in {**d['require'],**d.get('require-dev',{})} if k.startswith('larena/')))"   # в larena
-```
+Root требует PHP `^8.3` и Laravel `^13.8`. В `composer.lock` версия
+`laravel/framework` — `v13.43.0`. Composer-имя корневого приложения —
+`simai/larena`. Репозитории Larena находятся в организации GitHub `simai-dev`.
 
-## Состояние на 2026-10-23
-
-Platform: Laravel `^13.8` (lock: `laravel/framework` v13.22.0), PHP `^8.3`.
-Root identity: `simai/larena`.
-
-**Portfolio (Specs): 44 unique `larena/*` packages** — 31 `pilot`, 13 `draft`.
-New since the July baseline: `larena/security`, `larena/telephony` (both
-`draft`).
-
-Draft 13:
+**27 пакетов в Root**
 
 ```text
-ai ai-provider chat secret security telephony visibility workflow
-workflow-amocrm workflow-bitrix24 workflow-email workflow-github workflow-messenger
+access admin audit auth backup backup-remote cockpit core dataview file-manager
+filesystem lang layout licensing link monitoring notification property queue
+rest scheduler search secret setting storage ui update
 ```
 
-**Assembly (Root Composer): 26 packages**, all pinned in `composer.lock`;
-`composer.distribution.json` carries the same 26. In `composer.json` eight are
-in `require` (admin auth dataview layout monitoring notification storage ui),
-eighteen in `require-dev`.
-
-```text
-access admin audit auth backup cockpit core dataview file-manager filesystem
-lang layout licensing link monitoring notification property queue rest
-scheduler search secret setting storage ui update
-```
-
-Changes against July: `monitoring`, `notification`, `queue`, `scheduler`,
-`secret` joined the assembly (`secret` — with field encryption, 2026-10);
-`content` and `docara` are no longer in it.
-
-**Workspace-only: 18 packages**
+**17 записей Specs вне Root**
 
 ```text
 ai ai-provider automation chat content docara mcp security telephony
-update-client update-registration visibility workflow workflow-amocrm
-workflow-bitrix24 workflow-email workflow-github workflow-messenger
+update-registration visibility workflow workflow-amocrm workflow-bitrix24
+workflow-email workflow-github workflow-messenger
 ```
 
-`larena/content` is retired by owner decision (2026-09-23, recorded in its
-Specs DNA): it must not create base records, revisions, site structure or
-publication state — `larena/storage` owns them. Keep `content` only as a
-compatibility/migration reference.
+Список включает историю переходов. Запись со статусом `pilot` сама по себе
+не подтверждает действующего владельца функций или готовность к выпуску.
 
-### Known lag between sources
+### Как повторить подсчёт
 
-- larena `README.md` still says 25 runtime packages of 42;
-- `release/developer-alpha-manifest.json` (release `update-safety-center-2026-08-02`)
-  says portfolio 40, assembly 26, workspace-only 14;
-- Specs say 44. Per the authority order below, Specs and Composer win; report
-  the lag instead of copying any of these numbers into a readiness claim.
+Выполнить из каталога, в котором рядом лежат три репозитория.
 
-This partition is membership evidence, not a production-readiness or
-all-packages-readiness claim. Root itself states it is not production-ready.
+```python
+import json
+from collections import Counter
+from pathlib import Path
+
+def load(path):
+    return json.loads(Path(path).read_text())
+
+def required(manifest):
+    return {key for group in ("require", "require-dev")
+            for key in manifest.get(group, {}) if key.startswith("larena/")}
+
+entries = load("larena-specs/specs/registry.json")["packages"]
+specs = {"larena/" + entry["slug"] for entry in entries}
+root = required(load("larena/composer.json"))
+dist = required(load("larena/composer.distribution.json"))
+lock = load("larena/composer.lock")
+locked = {entry["name"] for group in ("packages", "packages-dev")
+          for entry in lock[group] if entry["name"].startswith("larena/")}
+workspace = {load(path)["name"] for path in
+             Path("larena-workspace/packages").glob("*/composer.json")}
+
+print(len(specs), Counter(entry["status"] for entry in entries))
+print(len(root), sorted(root), "расхождения с lock", sorted(root ^ locked))
+print(len(dist), "только в Root", sorted(root - dist))
+print(len(workspace), "только в Workspace", sorted(workspace - specs),
+      "только в Specs", sorted(specs - workspace))
+```
 
 ## MFA ownership
 
@@ -83,21 +80,25 @@ bounded legacy service compatibility record only. Never add either identity to
 Specs, Workspace packages, Root requirements, Composer lock, a new worktree or
 a new product track.
 
-## Other retired identities
+## Переходы и архивные имена
 
-Split `larena/docara-core` / `larena/docara-admin`, `larena/rest-doc`,
-`larena/rest_doc`, `larena/logs`, `larena/upserv` and (since 2026-09-23)
-`larena/content` are not current ownership targets. Preserve old names only
-where a tested compatibility or archive contract explicitly requires them; use
-`larena/docara`, `larena/rest`, `larena/audit`, `larena/update` and
-`larena/storage` for current ownership.
+- 24.11 клиент `update-client` вошёл в пакет `larena/update`.
+  `larena-server-update` и `larena-server-registration` — отдельные серверные
+  продукты. `larena/update-registration` архивирован. Ссылки на `larena/upserv`
+  относятся к прежней совместимости.
+- Веха В1 реализует Docara как решение на общих пакетах. Паспорта прежних
+  `larena/docara`, `larena/docara-core`, `larena/docara-admin` хранятся
+  [в архиве](../knowledge/archive/packages/). Текущее направление описано в
+  [заметке о В1](../knowledge/docara-proof.md).
+- `larena/content` выведен 23.09.2026. Записи, ревизии, структура сайта и
+  публикация принадлежат `larena/storage`.
+- Для прежних имён `larena/rest-doc`, `larena/rest_doc` и `larena/logs`
+  текущие владельцы — `larena/rest` и `larena/audit` соответственно.
 
-## Authority order
+## Выбор источника
 
-For a live Larena project, use this order:
-
-1. current `larena-specs` registry and package contracts;
-2. current `larena-workspace` package inventory;
-3. current Root Composer files/lock and release manifest for the assembled subset;
-4. this reference as a durable owner-skill baseline;
-5. older knowledge/changelog only as migration context.
+Для предметных границ пакета сверяйтесь с актуальными решениями в Specs,
+реестром и контрактом пакета. Наличие исходников проверяйте по Workspace,
+состав сборки — по соответствующему манифесту Composer и lock-файлу.
+Паспорт навыка фиксирует датированный срез, ранние заметки и changelog
+сохраняют контекст миграций.

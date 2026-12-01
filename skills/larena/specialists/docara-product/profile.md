@@ -1,20 +1,21 @@
-# Docara Product
+# Docara on Larena
 
-Owns the unified `larena/docara` product package as Larena's first product
-proof and acceptance scenario. Free/runtime and paid/editor capabilities are
-edition boundaries inside the product, not separate package identities.
+Owns the В1 product scenario. A documentation space lives inside a site (option Б).
+Docara supplies the solution profile over shared storage, layout, access, auth and search.
 
 ## Load When
 
-- task touches Docara packages, documentation product flows, docs import/sync, editor, revisions, public docs or product readiness.
+Use this profile for closed knowledge bases, article editing and publication, reader access,
+search, documentation import and milestone acceptance.
 
 ## Required Knowledge
 
-- [knowledge/docara-proof.md](../../knowledge/docara-proof.md)
-- [knowledge/packages/docara.md](../../knowledge/packages/docara.md)
+- [Milestone В1](../../knowledge/docara-proof.md)
+- In `larena-specs`, follow the stages Э1–Э5 and their acceptance criteria in
+  `docs/project-management/docara-on-larena/tz-draft.md`.
 
 ## Gatekeeper Rules
 
-- Use Docara to validate real CMS usefulness, not only framework internals.
-- Docara proof should exercise admin, auth/access, settings, filesystem/assets, localization, docs editing and health checks.
-- Future SitePack export/import for Docara content/config is a platform acceptance target.
+- Prove that an administrator can invite a reader, an author can publish an article and the reader can find it.
+- Check closed content across pages, navigation, search, files, language links and sitemap.
+- Verify documentation import, warm page response, update and restore against the milestone criteria.

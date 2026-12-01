@@ -1,13 +1,12 @@
-# Package Map
+# Карта пакетов Larena
 
-> Источник: larena-specs `specs/registry.json`, larena `composer.json` · Проверено: 2026-10-23 · Версия: larena-specs a19a9f10a, larena bce7b637
+> Источник: larena-specs `specs/registry.json`, larena `composer.json` и `composer.lock`, larena-workspace `packages/` · Проверено: 2026-12-01 · Версия: larena-specs 0085ed9dc, larena 78b525e7, larena-workspace a150bc5
 
-Always verify the package map against the active project Specs, Workspace
-inventory and Root Composer files. Numbers and the command to re-check them:
-[../references/canonical-package-portfolio.md](../references/canonical-package-portfolio.md).
-On 2026-10-23: 44 packages in Specs, 26 in the Root assembly, 18 workspace-only.
+В реестре Specs 44 записи. Корневое приложение подключает 27 пакетов, в
+манифесте дистрибутива их 25. В Workspace 43 каталога с Composer-манифестом.
+[Портфель и способ пересчёта](../references/canonical-package-portfolio.md).
 
-Assembly (26):
+## Сборка Root
 
 - platform and administration: `larena/core`, `larena/admin`,
   `larena/cockpit`, `larena/ui`, `larena/dataview`, `larena/layout`;
@@ -18,39 +17,24 @@ Assembly (26):
 - files and links: `larena/filesystem`, `larena/file-manager`, `larena/link`;
 - runtime services: `larena/queue`, `larena/scheduler`,
   `larena/monitoring`, `larena/notification`;
-- integration and operations: `larena/rest`, `larena/backup`, `larena/update`.
+- integration and operations: `larena/rest`, `larena/backup`, `larena/backup-remote`, `larena/update`.
 
-Workspace-only (18):
+## Другие области и прежние имена
 
-- content and documentation: `larena/docara`; `larena/content` (retired
-  2026-09-23, Storage owns records and publication);
-- AI and automation: `larena/ai`, `larena/ai-provider`, `larena/automation`,
-  `larena/mcp`;
-- communication and security: `larena/chat`, `larena/telephony`,
-  `larena/security`, `larena/visibility`;
-- update platform: `larena/update-client`, `larena/update-registration`;
-- workflow platform and adapters: `larena/workflow`,
-  `larena/workflow-amocrm`, `larena/workflow-bitrix24`,
-  `larena/workflow-email`, `larena/workflow-github`,
-  `larena/workflow-messenger`.
-
-MFA/2FA is a capability of `larena/auth`, not a separate package. The retired
-`larena/two-fa` identity may appear only in archive, migration or compatibility
-evidence; never restore it into the current package portfolio.
-
-Likewise, `larena/upserv`, split `larena/docara-core` /
-`larena/docara-admin`, `larena/rest-doc` and `larena/logs` are historical
-identities, not current package-map entries. Preserve an old name only at a
-bounded compatibility boundary and do not use it for new product ownership.
-
-Known cleanup risks:
-
-- root app identifies as `simai/larena`; older checkouts may still say `laravel/laravel`;
-- docs may still mention old `simai/*` package names;
-- `larena/update` is the current package identity; `larena/upserv`,
-  `Simai\Upserv`, `simai_upserv` and old `simai:upserv:*` commands are legacy
-  compatibility surfaces unless a bounded migration explicitly replaces them;
-- package default branches may be unusual and should not be assumed stable without verification.
+- В реестре вне Root представлены AI, автоматизация, коммуникации, безопасность
+  и Workflow с адаптерами. Перечень и расхождения Workspace с реестром
+  приведены в портфеле.
+- Веха В1 — Docara на общих пакетах. Прежний пакет `larena/docara` и его
+  разделение на `docara-core` / `docara-admin` относятся к истории.
+- После вывода `larena/content` записи и публикацию ведёт `larena/storage`.
+- С 24.11 клиент обновлений входит в `larena/update`. За обновления и регистрации
+  отвечают отдельные продукты `larena-server-update` и `larena-server-registration`.
+  Старый пакет `larena/update-registration` архивирован.
+- MFA/2FA ведёт `larena/auth`. Имя `larena/two-fa` осталось в материалах миграции.
+- Composer-имя Root — `simai/larena`, репозитории — в GitHub-организации `simai-dev`.
+- Старые имена `larena/upserv`, `Simai\Upserv`, `simai_upserv` и команды
+  `simai:upserv:*` встречаются на границах совместимости.
+- Перед работой проверьте основную ветку нужного репозитория.
 
 When diagnosing packages, inspect:
 

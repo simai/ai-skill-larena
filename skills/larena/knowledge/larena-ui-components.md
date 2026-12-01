@@ -1,31 +1,8 @@
 # Larena UI And Admin Components
 
-> Источник: simai/larena-ui `README.md`, simai/ui-admin `README.md`, larena `git log` · Проверено: 2026-10-23 · Версия: larena-ui 51cf18f, ui-admin 3326a35, larena bce7b637
+The Larena integration package is `larena/ui`. The Framework component package is `pro`, named on 3 November 2026. Root main uses `pro`. The old `larena` component names are compatibility aliases through 1 January 2027. New screens use shared Framework components. The Framework team owns reusable components needed on at least two screens.
 
-Where Larena's frontend comes from and who owns which side. The source moved
-twice in October 2026 — re-check before naming a repository.
-
-## Two parts
-
-| Part | What | Where |
-| --- | --- | --- |
-| `larena/ui` (Composer package) | `SmartRegistry` with ten canonical manifests (`ui.button`, `ui.input`, `ui.textarea`, `ui.checkbox`, `ui.dropdown`, `ui.dataview`, `ui.pagination`, `ui.badge`, `ui.alert`, `ui.modal`), `Smart::render(...)`, asset activation via `core.assets`, catalog projections for people and AI | repository `simai/larena-ui` |
-| component package `larena` (admin kit) | admin Smart components `sf-table`, `sf-data-view`, `sf-property-view`, `sf-admin-menu` | source: `simai/ui-pro` (since 2026-10-23); before — `simai/ui-admin` (2026-10-22), before that `simai/larena-ui/components` |
-
-Built kit archives (`package-larena.tar` with sha256 and receipt) are still
-published as releases of `simai/larena-ui`; Larena's installer and checks
-fetch them there. `simai/ui-admin` stays the reference host and polygon
-(mock API, seeded records of every property type) on which the components are
-tried.
-
-## How Root pins it
-
-- Root pins a Framework pair: a Framework build id (`ui-…`) plus a kit id
-  (`larena-…`); commits read "Pin the admin kit larena-<id> over ui-<id>".
-- The frontend runtime lock pins packages by name; install, update and sealing
-  refuse a runtime whose lock does not cover every declared component set.
-- Kits carry SPDX licence expressions; the admin kit is included in Larena's
-  licence (PolyForm terms apply outside Larena).
+For a specific installation, check the Root frontend runtime lock for the Framework build and component set. Check the UI package manifests for the services and ports available in that revision.
 
 ## Ownership
 

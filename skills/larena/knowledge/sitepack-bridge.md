@@ -49,18 +49,15 @@ When designing the Larena SitePack adapter for settings:
 - preserve namespace/key/context metadata so Bitrix/SIMAI Framework and Larena adapters can converge on the same conceptual settings model;
 - treat secrets and environment-only values as skipped or review-required entries, not as automatic imports.
 
-## Docara Import/Export Baseline
+## Historical Docara Import/Export Draft
 
-`simai/larena` has a committed draft contract for the first Docara SitePack product scenario:
+Root history contains a draft for an earlier Docara package. For milestone В1 imports use the stage Э4 contract in [Docara on Larena](docara-proof.md). Historical paths:
 
 - `docs/developer/rfc/0003-docara-sitepack-import-export.md`
 - `docs/developer/docara-sitepack-acceptance.md`
 - `docs/developer/examples/sitepack/docara-docs-site/`
 
-Use this baseline when designing or reviewing SitePack adapters,
-`larena/docara` import/export capabilities, or SitePack product packs for
-documentation. `larena/sitepack` is not a current 2026-07 package-portfolio
-member, so do not create it without an approved package proposal.
+The following profiles, mappings and validation commands describe that draft.
 
 Working rules:
 

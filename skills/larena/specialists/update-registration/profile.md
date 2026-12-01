@@ -4,7 +4,7 @@ Owns update server, registration server, licensing, product channels, installers
 
 ## Load When
 
-- task touches `larena-update`, `larena-upserv`, `larena-update-registration`, licensing, product delivery, update archives or installer scripts;
+- task touches `larena/update`, `larena-server-update`, `larena-server-registration`, licensing, product delivery, update archives or installer scripts;
 - comparing Bitrix update flow with future Larena update flow;
 - planning free/paid/internal package delivery.
 
@@ -15,9 +15,8 @@ Owns update server, registration server, licensing, product channels, installers
 
 ## Gatekeeper Rules
 
-- `larena-update` is the canonical update server.
-- `larena-upserv` is legacy alias/historical naming for the update server. New Composer/manifests/docs should use `larena/update`; keep `larena/upserv` only as compatibility alias where needed.
-- `larena-update-registration` is closed-contour registration/licensing server.
+- Sites use the Composer client `larena/update`. The delivery server is `simai-dev/larena-server-update`; the private registration and licensing server is `simai-dev/larena-server-registration`.
+- Server changes follow the Larena release train after merge to main.
 - Users should not talk directly to registration server.
 - Serve update files through controlled delivery, not public filesystem paths.
 - Keep upload/temp storage non-executable and clean stale temp files.

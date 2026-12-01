@@ -1,12 +1,12 @@
 ---
 name: larena
-description: "Larena: SIMAI CMS на Laravel. Владелец работы в репозиториях larena, larena-workspace, larena-specs и пакетах larena/*: приложение, модульная админка, установщик, обновления, лицензирование, SitePack, REST/API, настройки, layout, поиск, миграции с Bitrix, QA. Общая Laravel-разработка вне правил Larena — `dev`."
+description: "Larena: SIMAI CMS на Laravel. Владелец работы в репозиториях larena, larena-workspace, larena-specs и пакетах larena/*: приложение, модульная админка, Larena Panel, установщик, серверы обновлений и регистраций, лицензирование, SitePack, REST/API, настройки, layout, поиск, миграции с Bitrix, QA. Общая Laravel-разработка вне правил Larena — `dev`."
 ---
 
 # Larena
 
 `larena` owns Larena platform facts, packages, modular admin, install/update,
-registration, SitePack adapters, Docara proof, API safety and package readiness.
+registration, SitePack adapters, milestone В1 (Docara on Larena), API safety and package readiness.
 
 Before any activity load:
 
@@ -27,6 +27,9 @@ Executable technology: [technologies/platform-delivery.json](./technologies/plat
 (scenarios: package delivery, diagnostics, release readiness).
 
 Load when relevant:
+
+- In `larena-specs`, read `docs/project-management/strategy/` for product DNA, strategy and roadmap,
+  and `docs/project-management/coordination-technology.md` for milestones, delivery lines and the release train.
 
 - [rules/process-control.md](./rules/process-control.md): graph entry,
   launch record, pre-codegen repository preparation;
@@ -74,7 +77,7 @@ Load when relevant:
 
 - Общая разработка на Laravel, ревью и рефакторинг вне платформенных правил
   Larena — `dev` (навык даёт знания о Larena, репозиторий ведёт `dev`).
-- SIMAI Framework, его компоненты и сборка набора `larena` — `framework`;
+- SIMAI Framework, его компоненты и сборка набора `pro` — `framework`;
   визуальный QA — `designer`.
 - Отдельный сайт документации на Docara — `docara`; метод документации — `docs`.
 - Хостинг, деплой, доступы к серверам — `ops`; вердикт о готовности к

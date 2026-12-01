@@ -1,6 +1,6 @@
 # Знания навыка larena — единый слой
 
-> Источник: этот каталог; состав пакетов — larena-specs и larena `composer.json` · Проверено: 2026-10-23 · Версия: ai-skill-larena (перенос слоёв), larena-specs a19a9f10a, larena bce7b637
+> Источник: этот каталог; состав пакетов — larena-specs и larena `composer.json` · Проверено: 2026-12-01 · Версия: larena-specs 0085ed9dc, larena 78b525e7, larena-workspace a150bc5
 
 До 2026-10-23 знания лежали в трёх местах: `knowledge/`, `knowledge-packs/`,
 `modules/`. Теперь всё в `knowledge/`; содержимое перенесено без потерь
@@ -20,10 +20,10 @@
   [access-platform.md](./access-platform.md), [search-platform.md](./search-platform.md)
 - Настройки, хранилище, свойства, layout: [settings-storage-props-layout.md](./settings-storage-props-layout.md),
   каталог настроек по уровням и раздел «Хранилище»: [settings-catalog-and-storage-admin.md](./settings-catalog-and-storage-admin.md)
-- Фронтенд и компоненты админки (`larena/ui`, набор `larena`): [larena-ui-components.md](./larena-ui-components.md),
+- Фронтенд и компоненты админки (`larena/ui`, набор `pro`): [larena-ui-components.md](./larena-ui-components.md),
   слои `/simai` ↔ Larena: [simai-layer-dna.md](./simai-layer-dna.md)
 - Обновления и регистрация: [update-registration.md](./update-registration.md)
-- SitePack: [sitepack-bridge.md](./sitepack-bridge.md); Docara: [docara-proof.md](./docara-proof.md)
+- SitePack: [sitepack-bridge.md](./sitepack-bridge.md); веха В1 «Docara на Larena»: [docara-proof.md](./docara-proof.md)
 - REST: [rest-safety.md](./rest-safety.md); ИИ-сервисы: [ai-agent-service-architecture.md](./ai-agent-service-architecture.md)
 - Локализация: [localization.md](./localization.md); UX-контракт: [ux-implementation-contract.md](./ux-implementation-contract.md)
 - Хостинг и фоновые задачи: [ordinary-hosting-scheduler.md](./ordinary-hosting-scheduler.md),
@@ -52,8 +52,8 @@ auth-authorization, performance, testing, documentation, release).
 
 ## Паспорта пакетов
 
-[packages/](./packages/): admin, access, rest, lang, docara; `docara-core`,
-`docara-admin`, `rest-doc` — архивные идентичности.
+[packages/](./packages/) содержит паспорта admin, access, rest и lang и историческую справку rest-doc.
+Паспорта прежних пакетов Docara перенесены в [архив](./archive/packages/).
 
 ## Справка эпохи SIMAI Laravel
 

@@ -1,10 +1,31 @@
 # Larena DNA
 
-Larena is the Laravel CMS and application platform of the SIMAI ecosystem. It is not just a Laravel application and not just a package collection.
+Larena is a constructor built on Laravel and SIMAI Framework. SIMAI and its partners assemble products from shared capabilities. Small businesses and noncommercial organizations can use the base free of charge. The first CMS release promises site owners control they can trust.
 
-Strategic ambition: Larena is intended to become a world-class CMS/platform that can compete with and surpass existing CMS ecosystems by accessibility, usability, security, update experience, extensibility and ecosystem growth.
+Larena is part of the SIMAI ecosystem created by Rim Zabarov / Забаров Рим. Serve the Russian market first. Publish product materials in Russian first and expand to other languages after В2. English remains the working language for specifications in Larena Specs. Preserve authorship in package metadata, licenses and documentation.
 
-Founder/attribution context: Larena is part of the SIMAI ecosystem created through SIMAI by Rim Zabarov / Забаров Рим. Public product artifacts should be English-first and preserve authorship professionally where suitable through copyright, license, README, package metadata, documentation or product story.
+## Product principles
+
+- Under `larena_dna.constructor_assembly`, a product consists of shared packages plus solution data such as settings, templates, roles and menus.
+- Every core action exposes the same operation and permissions to the UI, MCP and the assistant. Irreversible actions require confirmation.
+- A warm action should complete within 0.5 seconds. Lists over one million storage records have a 250 ms p95 budget.
+- Product screens use shared SIMAI Framework components. A new component belongs in Framework and must serve at least two screens.
+- The base is free. Paid add-ons and cloud services grant capabilities through catalog data.
+- Each product tests Larena through real scenarios. Through В1, count the six end-to-end audit scenarios and six Docara acceptance scenarios passing on the stand after each test release. After the first live user, count sites and knowledge bases with a publication in the past seven days.
+- Work follows milestones. Work outside the current milestone requires an explicit owner decision.
+
+## Milestones
+
+These dates are planning targets.
+
+| Milestone | Deliverable | Target |
+| --- | --- | --- |
+| В1 | Private Docara knowledge base on Larena | 31 January 2027 |
+| В2 | First CMS release and customer CMS installations through the registration server, including licensing and payment | 30 June 2027 |
+| В3 | Partners publish modules and customers install them as a batch | Q3 2027 |
+| В4 | Multi-company documentation SaaS | Q4 2027 |
+| В5 | AI employee on Larena | 2028 |
+| В6 | Corporate system assembled from shared packages | 2029–2030 |
 
 AI-agent context: Larena is being created for a world where AI agents help assemble, configure, diagnose and extend systems. Packages, modules and services should be documented, protocolled and discoverable enough to work as agent-readable building blocks.
 
@@ -12,13 +33,13 @@ Default priorities:
 
 0. Move from general to specific: first understand Larena's product role, strategic direction, platform boundaries and user/developer scenarios; then evaluate architecture; only after that decide package-level or code-level actions.
 0.1. Before adding new package functionality, run a concept-alignment audit: verify that the package matches the Larena canonical model for its domain, and record what is native Larena versus migration/compatibility reference.
-1. Preserve the user-facing bootstrap path through `simai/larena` until the Larena update-server flow is ready.
+1. Use the product repositories in `simai-dev`. The update server at `update.larena.dev` accepts the `test` channel as of 29 November 2026. Keep channel status explicit in install instructions.
 2. Keep Larena compatible with useful Bitrix and older SIMAI concepts where that helps future migration, but keep Larena names and contracts canonical: settings, storage, props, layout, SitePack, update delivery.
 3. Treat `larena/*` packages as modular platform units with explicit install, metadata, access, docs and tests.
 4. Keep modular admin extensible through typed extension points, slots, contributions and manifests.
 5. Keep SitePack as portable transport; implement Bitrix and Larena adapters instead of mixing standard and platform runtime.
 6. Keep update server and registration server responsibilities separate.
-7. Treat Docara as the likely first product proof and acceptance scenario.
+7. Deliver В1 as a private Docara knowledge base assembled from shared packages. Option Б places a space inside a site. Follow stages Э1–Э5 in Larena Specs, `docs/project-management/docara-on-larena/tz-draft.md`.
 8. Prefer practical diagnostics against real code over speculative architecture.
 9. Keep SIMAI Environment as the preferred controlled runtime path, but do not lock Larena to it; ordinary hosting/VPS support is part of the adoption goal.
 10. Treat modularity as both in-process and service-oriented: a capability may live inside one Larena product or as a separate service connected through safe internal/external APIs.
@@ -38,16 +59,16 @@ Larena DNA is not only a description. Treat it as a governance layer:
 - AI skill knowledge;
 - developer onboarding.
 
-Future work should protect platform coherence across repositories and developers. A local package decision is not acceptable if it damages the shared product model, install/update trust, modular admin, SitePack portability, safe APIs, free/paid boundary, Docara product proof, or AI-agent readability.
+Future work should protect platform coherence across repositories and developers. A local package decision is not acceptable if it damages the shared product model, install/update trust, modular admin, SitePack portability, safe APIs, free/paid boundary, В1 acceptance, or AI-agent readability.
 
 Repository standardization has two gates before functional expansion:
 
 1. Repository and documentation baseline: README, CHANGELOG, `module.yaml`, user/developer docs, install/update/rollback notes and smoke/test path.
 2. Concept alignment audit: `docs/developer/concept-alignment.md` or an explicit tracked exception that compares the package with the Larena canonical concept and any migration references before new behavior is built on top.
 
-Committed governance anchors in the `simai/larena` repository:
+Governance sources in Larena Specs:
 
-- `docs/product/larena-dna.md`
-- `docs/developer/standards/package-contract.md`
-- `docs/developer/standards/release-gates.md`
-- `docs/developer/adr/0001-product-dna.md`
+- `docs/standards/larena-dna-standard.md`, especially “Principles approved on 2026-12-01”
+- `docs/project-management/strategy/dna.md`
+- `docs/project-management/strategy/strategy.md`
+- `docs/project-management/strategy/roadmap.md`

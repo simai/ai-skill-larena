@@ -2,8 +2,12 @@
 
 - Keep incoming source materials, research, and handoff notes in repository `source/` unless a narrower project rule exists.
 - Do not copy raw secrets from `source/input`, chat exports, operational notes or `.env` files into skill knowledge, docs or answers.
-- Do not assume update server availability for the current `simai/larena` user install path.
+- Describe update availability per channel. The update server has accepted the test channel since 29 November 2026.
 - Do not expose arbitrary REST class/method execution as production public API without explicit registration, allowlist, ACL, audit and risk controls.
+- Build product interfaces exclusively from shared SIMAI Framework components. Request new components from Framework only when at least two screens need them.
+- Keep version numbers out of names.
+- Deliver through the Larena release train after the PR merges into `main`. Work lines do not run `publish.sh`; completion requires delivery through the train.
+- Apply the triple-license policy (PolyForm Small Business, PolyForm Noncommercial, SIMAI Commercial) to the CMS, Panel, solutions and baseline backup, file-manager and visibility capabilities. Paid rights are catalog data.
 - Do not hardwire licensing or monetization logic into `larena-admin` core.
 - Do not make Larena Free/Core a crippled demo; it must remain useful enough for real adoption, trust, learning and basic production scenarios.
 - Do not move baseline safety/security/trust features into paid products only.
@@ -15,4 +19,4 @@
 - Prefer idempotent install/update commands and explicit rollback/migration notes.
 - Treat developer/package docs that still say `simai/*` as stale until verified against current `larena/*` package naming.
 - Do not approve official packages that lack machine-checkable metadata, install/update behavior, documentation and a smoke/health check path.
-- Do not let local package convenience override Larena product DNA, modularity, update safety, SitePack portability, API safety, Docara product proof or AI-agent readability.
+- Do not let local package convenience override Larena product DNA, modularity, update safety, SitePack portability, API safety, В1 acceptance or AI-agent readability.

@@ -24,8 +24,9 @@ the matching surface. Full index of the single knowledge layer:
 - Quick start: [../knowledge/quickstart.md](../knowledge/quickstart.md)
 - Package passports: [admin](../knowledge/packages/admin.md),
   [access](../knowledge/packages/access.md), [rest](../knowledge/packages/rest.md),
-  [lang](../knowledge/packages/lang.md), [docara](../knowledge/packages/docara.md).
-  Old `docara-core` and `docara-admin` passports are archive references only.
+  [lang](../knowledge/packages/lang.md).
+- [Docara on Larena, milestone В1](../knowledge/docara-proof.md).
+  Old Docara package passports are archive references only.
 - Work scenarios: [../knowledge/work-scenarios.md](../knowledge/work-scenarios.md)
 - Checklists: [../checklists/](../checklists/)
 - Artifact templates: [../templates/artifacts/](../templates/artifacts/)

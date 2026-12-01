@@ -37,7 +37,7 @@
   - Загрузи `knowledge/deployment-ops.md`
   - Pin the accepted package revision in Root and run the Root acceptance gate
 - Работа в конкретном пакете:
-  - Загрузи паспорт модуля из `knowledge/packages/*` (например, `admin.md`, `access.md`, `docara.md`)
+  - Загрузи паспорт модуля из `knowledge/packages/*` (например, `admin.md`, `access.md`; для решения В1 используй [Docara на Larena](docara-proof.md))
   - Проверь инварианты/риски до внесения правок
 
 ## Проектные ограничения

@@ -54,7 +54,7 @@ layout) stay in [settings-storage-props-layout.md](./settings-storage-props-layo
 
 ## QA hooks
 
-Root tests that cover these surfaces: `AdminSettingsCatalogTest`,
+Historical Root test names (the Minimal CMS surface was a demo; use the current assembly for release acceptance): `AdminSettingsCatalogTest`,
 `MinimalCmsRootIntegrationTest`, `StorageSectionTest`,
 `DurableBackgroundOperationsSqliteTest` (migration/table counts change with
 each slice — read the current numbers from the test, not from here).

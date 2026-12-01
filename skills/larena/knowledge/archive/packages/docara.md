@@ -1,5 +1,7 @@
 # Package `larena/docara`
 
+> Архив по состоянию на 01.12.2026. Ниже сохранено прежнее описание. Текущая модель — [В1, Docara на Larena](../../docara-proof.md).
+
 ## Role
 
 `larena/docara` is the single documentation-product package. It owns the

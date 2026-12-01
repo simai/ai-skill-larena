@@ -4,7 +4,7 @@ Use this pack when creating, auditing, renaming or documenting official Larena p
 
 ## Canonical Source
 
-The canonical project document lives in `simai/larena`:
+Historical naming references in Root at `b29ae9c5`. Current package identities follow the Specs registry and Workspace manifests:
 
 - `docs/developer/standards/package-naming-standard.md`
 

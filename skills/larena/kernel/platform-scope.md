@@ -2,7 +2,7 @@
 
 ## Entry App
 
-`simai/larena` is the user-facing bootstrap/distribution entry repository for the free starter set. It must support a practical install path before update-server bootstrap exists.
+The entry app lives in the `simai-dev/larena` repository. Its Composer project name is `simai/larena`. It provides the installation and readiness path for the free starter set.
 
 Do not treat `simai/larena` as the full platform implementation or as the package source of truth. It connects official packages, provides install/readiness tooling and documents the starting path.
 
@@ -36,11 +36,9 @@ A monorepo/workspace may exist for technical cross-package development, local pa
 
 ## Update And Registration
 
-- `larena-update`: canonical update server.
-- `larena-upserv`: legacy alias/historical naming for update server. New Composer/manifests/docs should use `larena/update`; keep `larena/upserv` only as compatibility alias where needed.
-- `larena-update-registration`: closed registration/licensing server.
-
-Registration server is not a public surface; update server is the public/controlled gateway.
+- Sites consume updates through the Composer client `larena/update`, which absorbed `update-client` on 24 November 2026.
+- The update server is the separate product `simai-dev/larena-server-update`. It accepts the `test` channel at `update.larena.dev` as of 29 November 2026.
+- Registration and licensing belong to `simai-dev/larena-server-registration`. The former `larena-update-registration` repository is archived.
 
 ## SitePack
 
@@ -50,16 +48,17 @@ SitePack is platform-neutral data transport. Larena should use an adapter/packag
 
 Larena is the canonical product/platform identity for backend packages, access, settings, props, storage, REST, admin and update flows.
 
-SIMAI Framework (formerly "SF5") is the frontend/UI layer owned by `$framework`; Larena consumes it through `larena/ui` and the component package `larena`. Do not name new Larena backend contracts after the framework.
+SIMAI Framework (formerly "SF5") is the frontend/UI layer owned by `$framework`; Larena consumes it through `larena/ui` and the component package `pro`, already used on main. The former `larena` component aliases are transitional until 1 January 2027. Do not name new Larena backend contracts after the framework.
 
 Bitrix and older SIMAI implementations may provide migration references and adapter targets. They should not define Larena's package identity, runtime architecture or public product naming.
 
 ## Docara
 
-Docara (`larena/docara`) is the likely first product-level proof that Larena is
-a usable CMS platform. On 2026-10-23 it is workspace-only (not in the Root
-assembly); check [../references/canonical-package-portfolio.md](../references/canonical-package-portfolio.md)
-before claiming it runs in the entry app.
+Milestone В1 delivers the private SIMAI knowledge base. A space is an area inside a site (option Б). The solution uses shared storage, layout, access, auth and search packages. Follow stages Э1–Э5 and the acceptance scenarios in Larena Specs, `docs/project-management/docara-on-larena/tz-draft.md`.
+
+## Larena Panel
+
+Larena Panel is free for operators managing their own servers, with two levels of access. Development of its UI is paused until the shared Framework editor is available. Clients, resellers and billing are outside Panel scope. Customer CMS installations in В2 go through the registration server (R-32).
 
 ## SIMAI Framework Layer DNA
 

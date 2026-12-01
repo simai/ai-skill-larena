@@ -118,8 +118,8 @@ licensing, data or API foundations. Platform-critical packages include:
 - `larena/audit`;
 - `larena/licensing`;
 - `larena/update`;
-- `larena/update-client`;
-- `larena/update-registration`;
+- `larena/server-update`;
+- `larena/server-registration`;
 - `larena/queue`;
 - `larena/storage`;
 - `larena/filesystem`;
@@ -275,7 +275,7 @@ For each selected cluster, create a durable planning artifact that defines:
 - database tables, migrations, commands, services, admin screens and public/API
   surfaces expected in the first implementation batch;
 - package boundaries and source-of-truth rules that must not be violated;
-- licensing/capability behavior and Free/Pro/deferred gates;
+- licensing/capability behavior and catalog rights for paid add-ons;
 - security and privacy invariants: no raw secrets, no fail-open access, no
   unsafe dynamic method execution, no local pro flags, no local audit systems;
 - runtime constraints for ordinary hosting: cron/tick/queue/cache/fallback

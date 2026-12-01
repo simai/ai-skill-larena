@@ -2,83 +2,28 @@
 
 Larena is the Laravel CMS and application platform of the SIMAI ecosystem.
 
-## Strategic Reading
+## Mission and market
 
-Larena should become a vertically integrated CMS/platform:
+SIMAI and its partners assemble sites, services and products from shared parts on Laravel and SIMAI Framework. The first CMS release promises trust to the site owner. People and AI perform the same action through the same operation. The first market is Russia. Public product materials appear in Russian first, with other languages after В2. Product specifications in Larena Specs use English.
 
-- global CMS/platform product, not only an internal Laravel backend;
-- ordinary-user installability and developer extensibility as first-class product requirements;
-- controlled install path;
-- preferred controlled runtime through SIMAI Environment, while still supporting normal hosting/VPS baselines;
-- modular `larena/*` packages;
-- admin platform;
-- auth/access, with MFA/2FA lifecycle owned inside `larena/auth` rather than a
-  standalone package;
-- settings/storage/props/layout;
-- update and registration infrastructure;
-- SitePack data transport;
-- Larena UI/frontend integration, including SIMAI Framework UI and smart components where they are the chosen frontend reference;
-- Docara and future products;
-- AI-assisted development and diagnostics.
+## Products and milestones
 
-The product ambition is to become a leading CMS/platform by accessibility, usability, safety, update continuity, modularity and ecosystem growth. Use this ambition as an architecture filter: technical choices should make Larena easier to adopt, safer to update, faster to extend, and stronger as a marketplace/product ecosystem.
+- В1, 31 January 2027 — a private knowledge base using [Docara on Larena](docara-proof.md).
+- В2, 30 June 2027 — a first CMS release with registration, licensing and payment for customer sites. Larena Panel is free for owners managing their own servers, with two access levels. Its UI waits for the shared Framework editor.
+- В3, Q3 2027 — partners publish add-ons that can be installed together.
+- В4, Q4 2027 — documentation SaaS for multiple organizations on one installation.
+- В5, 2028 — an AI employee uses the same operations as a person.
+- В6, 2029–2030 — a corporate system assembled from common packages.
 
-Public-facing product artifacts should be English-first. Rim Zabarov / Забаров Рим is the founder/architect context for the SIMAI/Larena ecosystem; preserve attribution professionally where it belongs, without putting informal personal notes into technical files.
+These dates guide planning. Work outside the milestone requires an explicit owner decision. Until В1 closes, measure how many of the twelve scenarios pass on the stand after a test-channel release: six cross-product scenarios and six Docara acceptance criteria. The strategy defines the next measure after the first live user: knowledge bases and sites with a publication in the last seven days.
 
-Larena is also an AI-agent-ready platform direction. Modules/packages/services should work as discoverable building blocks that can be combined by humans and AI agents inside one product or across separate services connected by APIs.
+## Distribution and licensing
 
-## Core Roles
+Root is `simai-dev/larena`. The site editions are `cms`, `headless` and `panel`. The former minimal CMS is a demo. [Update and registration](update-registration.md) separates the installed-site client from both server products. SitePack carries data between platforms.
 
-- `simai/larena`: user-facing bootstrap repo until update-server bootstrap is ready.
-- `larena-update`: canonical update server storing installers/updates and coordinating product delivery.
-- `larena-upserv`: legacy alias/historical name for update server; do not use it for new package identity.
-- `larena-update-registration`: closed-contour registration/licensing server queried by update server.
-- SitePack: platform-neutral data package/transport standard.
-- Docara: likely first product proof.
+CMS, Panel, solutions and the base backup, file-manager and visibility packages use the three licence options: PolyForm Small Business, PolyForm Noncommercial and SIMAI Commercial (decision 62, R-29). The base is free for small businesses and noncommercial users under the relevant terms. Paid add-ons and rights are catalog data, with enforcement at the operation. A package does not assign a local subscription tier.
 
-## Product Line Bias
-
-Treat `Larena` as the selected product name. Interpret it as a digital environment/platform for sites, portals, services, modules and marketplace solutions, not as a narrow "Laravel CMS" label.
-
-Working product layers:
-
-- Larena Core / Community: free adoption layer.
-- Larena Pro: paid professional package/update/productivity layer.
-- Larena Industry Packs: paid domain solutions.
-- Larena Cloud: hosted recurring layer.
-- Larena Enterprise: LTS, controlled rollout, SLA and enterprise/security integrations.
-- Larena Marketplace: future third-party/partner ecosystem.
-
-Exact SKU names and boundaries remain product decisions, but architecture should leave room for these layers.
-
-Working free/paid boundary:
-
-- Larena Core should be free/open enough to install, trust, extend and use as a real baseline CMS/platform.
-- Free Core should let users run a real basic site, publish/read documentation, manage users/access/settings/files/localization, use safe diagnostics/API surfaces, and develop/install free packages. It must not feel like a crippled demo.
-- Docara is a paid product direction, but it should have a free runtime/viewer layer so Larena can publish and read documentation out of the box.
-- Paid Docara value belongs in admin/editor, database-backed management, revisions, team workflows, import/sync, SitePack export/import, AI-assisted documentation, advanced search/branding, support and commercial update channels.
-- Security primitives required for a trustworthy baseline should not be moved to Pro only because they are valuable.
-- Paid implementation code should live in paid packages; do not rely on feature flags as the primary paid/free boundary if the code is shipped in free installs.
-
-## Monetization Bias
-
-Use open core plus paid applied value as the working assumption:
-
-- free Core should maximize adoption and trust;
-- paid value should reduce risk, save implementation time, provide industry/compliance value, improve operations, or unlock commercial channels;
-- recurring subscriptions/updates/cloud/support are preferred over one-time perpetual update access.
-
-Do not design monetization by crippling the free core update path. Community/Core should still be able to receive core, security and bugfix updates through the update server.
-
-Until update/registration infrastructure is production-ready, regulate commercial access primarily through package access: public/free Composer packages for Core, private Composer/GitHub/archive delivery for paid packages, and optional offline signed license files for local UX/compliance checks.
-
-License bias:
-
-- open/free Core packages: prefer Apache-2.0 if relicensing is possible, MIT is acceptable for short-term Laravel ecosystem continuity;
-- paid product packages: proprietary commercial license;
-- update/registration servers: proprietary/internal;
-- public documentation: CC BY 4.0 when broad reuse with attribution is desired;
-- paid docs/templates/industry packs: proprietary commercial terms.
+Sources: `larena-specs/docs/project-management/strategy/{dna,strategy,roadmap}.md`, `docs/standards/larena-dna-standard.md` and `docs/project-management/coordination-technology.md` in Specs.
 
 ## Architecture Bias
 
@@ -86,19 +31,12 @@ License bias:
 - Shared conceptual specs plus platform adapters are preferred over a premature universal runtime across Bitrix and Laravel.
 - Product direction should be checked against code, but current implementation gaps do not automatically invalidate the direction.
 - Before new package functionality, complete concept alignment for that package: identify the canonical Larena concept, matching Bitrix or older SIMAI migration references where they exist, Laravel-specific implementation details, gaps, risks and standard decisions.
-- First public path must work without update server.
 - Use SIMAI Framework as the frontend analogy for modular composition: small prepared primitives compose into richer units, while the runtime handles loading/caching/configuration without forcing ordinary hosting to run complex build infrastructure.
 - Backend/platform modules should strive for the same Lego-like quality through manifests, docs, API contracts, service boundaries, install/update contracts and tests.
 
-For current repository cleanup, use the two-stage model documented in `simai/larena` at `docs/developer/repository-standardization-plan.md`:
+The historical repository cleanup model was documented in Root at revision `b29ae9c5` at `docs/developer/repository-standardization-plan.md`:
 
 1. Repository/documentation baseline.
 2. Concept alignment audit in `docs/developer/concept-alignment.md` before functional growth.
 
 Technical decisions should explicitly state which product-level goal they serve: easier self-install, safer updates, migration continuity from Bitrix/older SIMAI systems, better admin UX, SitePack portability, Docara product readiness, or third-party developer ecosystem.
-
-World-popularity framing:
-
-- Do not compete with WordPress only as "a nicer Laravel CMS"; win by combining accessibility, update safety, modular product packaging, coherent UI/frontend integration, SitePack portability and AI-agent-ready manifests/docs/APIs.
-- First win narrow wedges where Larena has structural advantage: Docara/documentation systems, Bitrix-to-Larena migration, organization portals, regulated/structured sites, and AI-assisted modular assembly for agencies/developers.
-- Treat install friction, weak free edition, delayed update-server trust path, unclear package standards and confusing admin UX as strategic risks, not small implementation details.

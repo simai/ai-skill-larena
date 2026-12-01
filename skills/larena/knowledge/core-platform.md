@@ -104,7 +104,7 @@ Do not design direct Laravel framework patches as the default path. Use Laravel-
 
 ## Core And Update Client Boundary
 
-Keep `larena/core` and future `larena/update-client` separate.
+Keep `larena/core` and the installed-site client `larena/update` separate.
 
 Core answers:
 

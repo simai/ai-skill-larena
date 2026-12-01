@@ -53,7 +53,7 @@ When reviewing `larena/setting`, check its links to:
 - `larena/property` for typed controls only, not value ownership;
 - `larena/audit` for future normalized audit events;
 - `larena/rest` and `larena/mcp` for governed API/tool exposure;
-- `larena/licensing` for capabilities, without local pro flags;
+- `larena/licensing` for catalog entitlements to paid add-ons; the free baseline has no local tier flag;
 - `larena/lang` for schema labels/messages;
 - SitePack/update for config transport and schema-pack delivery.
 

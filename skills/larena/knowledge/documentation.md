@@ -7,8 +7,7 @@
 
 ## Docara docs (где вести и обновлять)
 
-- Product/package documentation belongs to the canonical
-  `larena-workspace/packages/docara` repository.
+- Веха В1 и сценарии приёмки описаны в [Docara на Larena](docara-proof.md). Изменения общего пакета документируй в репозитории этого пакета.
 - Cross-package product contracts belong to `larena-specs`.
 - Root keeps only distribution, installation, operation and acceptance docs.
 

@@ -6,9 +6,9 @@ Use this knowledge pack when a task touches Larena search, indexing, global sear
 
 `larena/search` is the canonical cross-package search and indexing layer. It
 must not be treated as a local feature of `larena/storage`, `larena/admin`,
-`larena/rest`, `larena/mcp`, `larena/filesystem` or `larena/docara`.
+`larena/rest`, `larena/mcp`, `larena/filesystem` or the Docara solution.
 
-Source of truth in `simai/larena`:
+Historical design references in Root at `b29ae9c5`. Check the current Specs registry and the search package before applying these contracts:
 
 ```text
 docs/developer/search/search-package-tz.md

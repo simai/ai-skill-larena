@@ -2,10 +2,10 @@
 
 Target model: `Admin Kernel + Module Extensions`.
 
-Canonical DNA:
+Historical DNA in Root at revision `b29ae9c5`:
 
-- `simai/larena/docs/developer/dna/admin-dna.md`
-- `simai/larena/docs/developer/dna/layout-dna.md`
+- `simai-dev/larena/docs/developer/dna/admin-dna.md`
+- `simai-dev/larena/docs/developer/dna/layout-dna.md`
 
 `larena/admin` is the object-based admin interface platform, not a collection of hardcoded Blade screens. Packages extend it through governed areas, slots, contributions, renderers, context and manifest metadata.
 
@@ -98,7 +98,7 @@ Example slots:
 
 ## Security Admin UX
 
-When designing or auditing admin surfaces for `auth`, `access`, `audit`, `rest`, `mcp`, settings/security policy, update/licensing capabilities or package exposure, use the Security Admin UX contract from `simai/larena/docs/developer/admin/security-admin-ux-tz.md`.
+When designing or auditing admin surfaces for `auth`, `access`, `audit`, `rest`, `mcp`, settings/security policy, update/licensing capabilities or package exposure, use the Security Admin UX contract from the historical Root revision `b29ae9c5:docs/developer/admin/security-admin-ux-tz.md` alongside the current admin package contract.
 
 Security UI must not expose the operator to a raw table of hundreds of scopes as the primary model. The first UX layer should be:
 

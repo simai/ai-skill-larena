@@ -6,13 +6,13 @@ For full package completion, combine this pack with [package-completion-standard
 
 ## Canonical Source
 
-The current first committed schema baseline lives in `simai/larena`:
+The historical first schema baseline is in Root at `b29ae9c5`. For a current package, check its manifest and the schema for the target revision:
 
 - `docs/developer/standards/module-yaml-schema.md`
 - `docs/developer/schemas/module.schema.json`
 - `docs/developer/examples/module-yaml/`
 
-The current validator command in `simai/larena`:
+Root validator commands for the historical baseline:
 
 ```bash
 php artisan larena:validate-packages
@@ -29,7 +29,7 @@ php artisan larena:validate-packages --contract --strict --path=/path/to/larena-
 
 Contract mode checks capabilities, owned data, endpoint session modes, declared rate limits, documentation paths, concept alignment, audit events, rollback notes, health checks, external-network policy and operational risks. Until every installed `vendor/larena/*` release contains expanded manifests, do not treat a full default `--contract --strict` scan of the starter app as the baseline gate; target the package repositories being reviewed or released.
 
-Capability review is now a required planning layer before implementing or standardizing packages with commercial impact. Use the central docs in `simai/larena`:
+Capability review is now a required planning layer before implementing or standardizing packages with commercial impact. The original central contracts are in Root history at `b29ae9c5`:
 
 - `docs/developer/licensing/capability-review-plan.md`;
 - `docs/developer/licensing/capability-registry.yaml`;
@@ -50,7 +50,7 @@ contracts:
 
 Inline `module.yaml.capabilities` is acceptable only for small early drafts. During package audits, require `capabilities.yaml` when the package exposes export, cloud, AI, MCP, API, admin write, update delivery, trial, bundle or paid surfaces.
 
-The first machine-readable schema baseline for package-local capabilities lives in `simai/larena/docs/developer/schemas/capabilities.schema.json`. When auditing examples or package manifests, at minimum check JSON/YAML syntax and then apply the future validator gates from `docs/developer/licensing/capability-validator-gates.md`.
+The first machine-readable schema baseline for package-local capabilities is in Root history at `b29ae9c5:docs/developer/schemas/capabilities.schema.json`. When auditing examples or package manifests, at minimum check JSON/YAML syntax and then apply the future validator gates from `docs/developer/licensing/capability-validator-gates.md`.
 
 Do not maintain a second hard-coded local-repository list in the validator
 command. Resolve the current package set from the active Larena Specs registry
@@ -129,7 +129,7 @@ version: "1.1.0"
 status: stable
 edition: core
 product_layer: core
-license: Apache-2.0
+# license: fill in the approved triple-licence identifier after legal review (P-027)
 title: Larena Admin
 description: Modular administration platform for Larena.
 ```
@@ -143,7 +143,7 @@ Allowed `status` values:
 - `deprecated`
 - `internal`
 
-Allowed `edition` / `product_layer` values:
+Historical schema values for `edition` / `product_layer` (existing manifests may use them; commercial rights are catalog data):
 
 - `core`
 - `free`
@@ -196,10 +196,7 @@ After dependency alignment, tag the package and update the bootstrap repository 
 
 `edition`, `product_layer`, `license`, and `distribution.access` must make the package's product position explicit.
 
-Working Docara boundary: `larena/docara` is the single package and domain
-owner. Free public-runtime capabilities and paid editor/governance capabilities
-must be expressed as edition/licensing capabilities inside that package. Do not
-recreate `larena/docara-core` or `larena/docara-admin` package identities.
+CMS, Panel, solutions and the base backup, file-manager and visibility packages use PolyForm Small Business, PolyForm Noncommercial and SIMAI Commercial. Apply the legal identifier when P-027 supplies it. For Docara, declare operations in the shared packages composing [milestone В1](docara-proof.md).
 
 Do not silently change license, paid/free status, public/private distribution, or update channel without a product decision.
 
@@ -313,4 +310,4 @@ Current package scans have found:
 - missing `module.yaml` in some package copies;
 - missing `edition`, `license`, `product_layer`, `docs`, `health_checks`;
 - `depends_on` entries not reflected in Composer `require`;
-- `larena-update` is the canonical update-server source; `larena-upserv` is legacy naming only and should survive only as explicit compatibility alias.
+- For server discovery, distinguish the installed-site client `larena/update` from `simai-dev/larena-server-update`.

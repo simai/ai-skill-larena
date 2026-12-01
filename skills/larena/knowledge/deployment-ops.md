@@ -20,16 +20,14 @@ Do not publish by copying a Workspace package into a second top-level
 For a package promotion:
 
 1. gate and validate the package in its canonical Workspace checkout;
-2. commit and push the exact package revision without history rewrite;
+2. submit the exact package revision through a PR to main;
 3. update Root Composer lock and release manifest to that same revision;
 4. run the full Root acceptance matrix and retain evidence;
 5. update Specs only when the product contract changed;
-6. tag or release only under an explicit release gate;
+6. after merge, hand the revision to the Larena release train for channel publication and a stand scenario; work lines do not run `publish.sh`;
 7. keep a tested rollback to the previous Root lock/manifest.
 
-For Docara, package documentation stays in `packages/docara`; cross-package
-contracts stay in Specs. Never synchronize to retired `docara-core` or
-`docara-admin` repositories.
+Для выпуска В1 проверь сценарий [Docara на Larena](docara-proof.md). Для первого выпуска CMS укажи редакцию поставки и подтверждённый сценарий на стенде.
 
 ## Релизные данные, которые нужно зафиксировать
 - Package repository commit hash and branch.

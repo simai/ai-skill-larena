@@ -8,7 +8,7 @@
 
 ## Текущий статус
 - Completion level: `L4 ready for current package-completion baseline`.
-- Каноническая ДНК: `simai/larena/docs/developer/dna/access-dna.md`.
+- Историческая ДНК в Root: `b29ae9c5:docs/developer/dna/access-dna.md`. Действующие контракты сверяй с пакетом access и Larena Specs.
 - Пакетные документы: `docs/developer/dna/access-dna.md`, `docs/developer/access-dna-compliance.md`, `docs/developer/architecture.md`, `docs/developer/ai-contract.md`, `docs/developer/package-status.md`.
 - 2026-05-13 повторный deep audit по новой package-audit methodology пройден: `docs/developer/package-standard-audit-2026-05-13.md`.
 - Legacy cleanup выполнен: удалены dead root helper files `test.back` и `update_lang_keys.sh`, убран unguarded `access.entity` debug log из `AccessMiddleware`, очищены stale TODO/Upserv comments в контроллерах/CRUD metadata.

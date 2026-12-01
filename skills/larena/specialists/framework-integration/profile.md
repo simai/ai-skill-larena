@@ -1,7 +1,7 @@
 # SIMAI Framework Integration
 
 Owns how Larena consumes SIMAI Framework (formerly "SF5"): `larena/ui`, the
-component package `larena` (admin Smart components), Smart manifests, asset
+component package `pro` (admin Smart components), Smart manifests, asset
 activation, page/layout concepts and frontend alignment. The Framework itself,
 its components and their release belong to `$framework`.
 
@@ -21,9 +21,9 @@ its components and their release belong to `$framework`.
 
 ## Gatekeeper Rules
 
-- Larena pins an exact Framework pair (Framework build + `larena` component
+- Larena pins an exact Framework pair (Framework build + `pro` component
   kit); install, update and sealing refuse a runtime whose lock does not pin
-  every component set the installed packages declare. Never hand-edit a kit
+  every component set the installed packages declare. The former `larena` aliases are supported until 2027-01-01. Never hand-edit a kit
   inside Root — change it at its source and re-pin.
 - Preserve Framework contracts where Larena needs compatibility with
   Bitrix-side projects.
