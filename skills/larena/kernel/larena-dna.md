@@ -11,16 +11,16 @@ Larena is part of the SIMAI ecosystem created by Rim Zabarov / Забаров Р
 - A warm action should complete within 0.5 seconds. Lists over one million storage records have a 250 ms p95 budget.
 - Product screens use shared SIMAI Framework components. A new component belongs in Framework and must serve at least two screens.
 - The base is free. Paid add-ons and cloud services grant capabilities through catalog data.
-- Each product tests Larena through real scenarios. Through В1, count the six end-to-end audit scenarios and six Docara acceptance scenarios passing on the stand after each test release. After the first live user, count sites and knowledge bases with a publication in the past seven days.
+- Each product tests Larena through real scenarios. Through В1, count how many of the 12 key scenarios (six end-to-end audit scenarios and six Docara scenarios) pass as automated tests on the main stand after each release. After the first live user, count sites and knowledge bases with a publication in the past seven days.
 - Work follows milestones. Work outside the current milestone requires an explicit owner decision.
 
 ## Milestones
 
-These dates are planning targets.
+These dates are planning targets. В1 has no date: it is accepted when ready. Acceptance is a 13-step checklist on the docara stand that the owner or Stanislav runs alone, without a demo (owner, 7 December 2026; larena-specs `board/specs/v1-acceptance.md`).
 
 | Milestone | Deliverable | Target |
 | --- | --- | --- |
-| В1 | Private Docara knowledge base on Larena | 31 January 2027 |
+| В1 | Private Docara knowledge base on Larena | when ready, no date (owner, 2 December 2026) |
 | В2 | First CMS release and customer CMS installations through the registration server, including licensing and payment | 30 June 2027 |
 | В3 | Partners publish modules and customers install them as a batch | Q3 2027 |
 | В4 | Multi-company documentation SaaS | Q4 2027 |
