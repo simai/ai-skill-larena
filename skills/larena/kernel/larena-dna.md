@@ -16,16 +16,16 @@ Larena is part of the SIMAI ecosystem created by Rim Zabarov / Забаров Р
 
 ## Milestones
 
-These dates are planning targets. В1 has no date: it is accepted when ready. Acceptance is a 13-step checklist on the docara stand that the owner or Stanislav runs alone, without a demo (owner, 7 December 2026; larena-specs `board/specs/v1-acceptance.md`).
+Milestones have no dates (owner, 8 December 2026). The order of rows is the order of work: finish one, take the next. A milestone row never justifies waiting. A deadline exists only when the owner named it or an external cause sets it, and the source is written next to it. В1 acceptance is a 13-step checklist on the docara stand that the owner or Stanislav runs alone, without a demo (owner, 7 December 2026; larena-specs `board/specs/v1-acceptance.md`).
 
-| Milestone | Deliverable | Target |
-| --- | --- | --- |
-| В1 | Private Docara knowledge base on Larena | when ready, no date (owner, 2 December 2026) |
-| В2 | First CMS release and customer CMS installations through the registration server, including licensing and payment | 30 June 2027 |
-| В3 | Partners publish modules and customers install them as a batch | Q3 2027 |
-| В4 | Multi-company documentation SaaS | Q4 2027 |
-| В5 | AI employee on Larena | 2028 |
-| В6 | Corporate system assembled from shared packages | 2029–2030 |
+| Milestone | Deliverable |
+| --- | --- |
+| В1 | Private Docara knowledge base on Larena |
+| В2 | First CMS release and customer CMS installations through the registration server, including licensing and payment |
+| В3 | Partners publish modules and customers install them as a batch |
+| В4 | Multi-company documentation SaaS |
+| В5 | AI employee on Larena |
+| В6 | Corporate system assembled from shared packages |
 
 AI-agent context: Larena is being created for a world where AI agents help assemble, configure, diagnose and extend systems. Packages, modules and services should be documented, protocolled and discoverable enough to work as agent-readable building blocks.
 
